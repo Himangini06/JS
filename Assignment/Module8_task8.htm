@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!-- task based on object  -->
+
+    <h1 id="h1tag"></h1>
+    <h2 id="h2tag"></h2>
+
+    <script>
+        let car = {brand: "Skoda", model : "xyz234", year: "2768"}
+
+        document.getElementById("h1tag").innerHTML= "Car name is " + car.brand + ", model number "+ car.model;
+
+        car["year"]= "3048";
+        car.color="yellow"
+
+        document.getElementById("h2tag").innerHTML= "Its launched year is " + car.year + " and the color is "+ car.color + ".";
+    </script>
+</body>
+</html>

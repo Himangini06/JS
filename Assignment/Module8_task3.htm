@@ -1,54 +1,113 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        button {
+            padding: 5px 8px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        #n3,
+        #n4 {
+            margin-top: 20px;
+        }
+    </style>
 </head>
+
 <body>
-    
+    <!-- task1: Add, subtract, multiply, and divide two numbers using arithmetic operators.  -->
+    <h1>task1</h1>
+    <input type="text" id="n1" placeholder="Enter Number1">
+    <input type="text" id="n2" placeholder="Enter Number2"><br>
+
+    <button onclick="add()">+</button>
+    <button onclick="subtract()">-</button>
+    <button onclick="multi()">*</button>
+    <button onclick="div()">/</button>
+    <br>
+    <div id="result">Result</div>
+    <hr>
+
+    <!-- task2: check if two numbers are equal and if one number is greater than the other. -->
+    <h1>task2</h1>
+    <input type="text" id="n3" pattern="[0-9]" placeholder="Enter digits only 0-9">
+    <input type="text" id="n4" pattern="[0-9]" placeholder="Enter digits only 0-9"><br>
+    <button id="compare" onclick="handlecomparison()">Compare</button>
+    <h4 id="h4tag"></h4>
+    <hr>
+
+    <!-- task3: Use logical operators to check if both conditions (e.g., a > 10 and b < 5) are true.  -->
+    <h1>task3</h1>
+    <h3 id="h3tag"></h3>
+
     <script>
-        // arithmetic operator 
-        let x=5;
-        let y=8;
-        let z= x-y;
-        let o= x*y;
-        let p= y/x;
-        let c= y%x;
 
-        document.write("x + y" + "=" + x+y + "<br>")
-        document.write("x - y" + "=" + z + "<br>")
-        document.write("x*y" + "=" + o + "<br>")
-        document.write("y/x" + "=" + p + "<br>")
-        document.write("y%x" + "=" + c + "<br>")
+        let n1 = document.getElementById("n1");
+        let n2 = document.getElementById("n2");
+        let res = document.getElementById("result")
+        let n3 = document.getElementById("n3");
+        let n4 = document.getElementById("n4");
+        let comp = document.getElementById("compare");
+        let h4tag = document.getElementById("h4tag");
+        let h3tag = document.getElementById("h3tag")
 
-        // compareson operator 
+        // arithmetic operator- task1 
+        function add() {
+            res.innerHTML = Number(n1.value) + Number(n2.value)
+        }
+        function subtract() {
+            res.innerHTML = Number(n1.value) - Number(n2.value)
+        }
+        function multi() {
+            res.innerHTML = Number(n1.value) * Number(n2.value)
+        }
+        function div() {
+            res.innerHTML = Number(n1.value) / Number(n2.value)
+        }
 
-        let e = 100;
-        let f= 150;
 
-        document.write(e==200)
-        document.write(e>50)
-        document.write(f<250)
-        document.write(f>e)
+        // comparison operator- task2
 
-        // logical operator 
+        function handlecomparison() {
+            if (n3.value === n4.value) {
+                h4tag.innerHTML = "Both the numbers are equal"
+            }
+            else if (n3.value > n4.value) {
+                h4tag.innerHTML = "Number 1 is greater than Number 2"
+            }
+            else {
+                h4tag.innerHTML = "Number 2 is greater than Number 1"
+            }
+        }
 
-        const a = 0;
-        const b = 3;
+        // logical operator - task3 Use logical operators to check if both conditions (e.g., a > 10 and b < 5) are true. 
 
-        const d = (a>10 && b<5);
-        const m = (a>10 || b<5);
-        const h = !(a==b)
+        let a = 11;
+        let b = 4;
 
-        document.write(d)
-        document.write(m)
-        document.write(h)
+        if (a > 10 && b < 5) {
+            h3tag.innerHTML= "Both conditions are true.";
+        } else {
+            h3tag.innerHTML= "Both conditions are false"
+        }
 
-        
+
+
+
 
 
 
     </script>
 </body>
+
 </html>

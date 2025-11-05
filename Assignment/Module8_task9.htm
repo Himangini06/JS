@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!-- task: DOM Manipulation  -->
+     
+    <p id="ptag">Hello World!</p>
+    <button onclick="textchange()">Change text</button>
+
+    <script>
+     let text= document.getElementById("ptag")
+
+        function textchange()
+        {
+        text.innerHTML= "JavaScript is fun!";
+        text.style.color= "blue";
+        }
+        
+    </script>
+    
+</body>
+</html>

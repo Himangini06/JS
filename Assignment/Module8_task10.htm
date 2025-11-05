@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    body{
+        text-align: center;
+    }
+</style>
+
+<body >
+    
+    <h1>Welcome to JS!</h1>
+
+    <h2>Digital clock</h2>
+    <div id="timer"></div>
+
+
+    <script>
+
+        // task1 : changes the background color of a webpage after 5 seconds using setTimeout()
+
+        setTimeout(()=>{document.body.style.background= 'cyan'}, 5000);
+        setTimeout(()=>{document.body.style.background= 'pink'}, 10000);
+        setTimeout(()=>{document.body.style.background= 'lightgreen'}, 15000);
+        setTimeout(()=>{document.body.style.background= 'lightyellow'}, 20000)
+
+        // task2:  a digital clock that updates every second using setInterval().
+        
+       function clock(){
+         const time= new Date();
+
+        let hrs = time.getHours();
+        let min = time.getMinutes();
+        let sec = time.getSeconds();
+
+        document.getElementById('timer').innerHTML= hrs + ":" + min + ":" + sec;
+       }
+
+        setInterval(clock, 1000)
+
+    </script>
+</body>
+</html>

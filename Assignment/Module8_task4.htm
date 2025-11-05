@@ -2,37 +2,51 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
 </head>
 
 <body>
 
+  <!-- task1 check if a number is positive, negative, or zero -->
+  <input type="text" id="num" placeholder="check Number here">
+  <button onclick="checknumber()">Check</button>
+  <p id="ptag"></p>
+  <br>
+
+  <!-- task2 display the day of the week based on the user input -->
+
   <input type="text" id="inptag" placeholder="enter value betwen 1-7">
-  <button onclick="showDay()" id="result">Get Day</button>
-
-    <script>
-        //  if-else conditions  
-
-        let n1 = -1;
-
-        if ((n1 > 0)) {
-            document.write("n1 is Positive");
-        }
-        else if (n1 < 0) {
-            document.write("n1 is Negative");
-        }
-        else {
-            document.write("n1 is = Zero")
-        }
+  <button onclick="showDay()">Get Day</button>
+  <p id="result"></p>
 
 
-        
 
-        // switch statement 
+  <script>
 
-function showDay() {
+    //  if-else conditions  task1 
+
+    function checknumber() {
+      let n1 = Number(document.getElementById("num").value);
+
+      if ((n1 > 0)) {
+        document.getElementById("ptag").innerHTML = "n1 is Positive"
+      }
+      else if (n1 < 0) {
+        document.getElementById("ptag").innerHTML = "n1 is Negative"
+      }
+      else {
+        document.getElementById("ptag").innerHTML = "n1 is zero"
+      }
+    }
+
+
+
+
+    // switch statement task2
+
+    function showDay() {
 
       let dayNumber = Number(document.getElementById("inptag").value);
       let resultText = "";
@@ -65,14 +79,11 @@ function showDay() {
 
       document.getElementById("result").innerHTML = resultText;
       document.getElementById("result").style.color = "white";
-      document.getElementById("result").style.background = "Black"
+      document.getElementById("result").style.background = "red"
+      document.getElementById("result").style.display = "inline"
     }
 
-
-
-
-
-    </script>
+  </script>
 </body>
 
 </html>
